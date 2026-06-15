@@ -1,0 +1,12 @@
+[package]
+name = "telemetry-bus"
+version = "0.1.0"
+edition = "2021"
+
+[dev-dependencies]
+tempfile = "3"
+
+[dependencies]
+bifrost  = { path = "../bifrost" }
+soulvm   = { path = "../soulvm" }
+thiserror = { workspace = true }

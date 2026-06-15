@@ -1,0 +1,179 @@
+.panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 340px;
+  background: rgba(7, 7, 22, 0.94);
+  border-left: 1px solid rgba(0, 180, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(16px);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.1rem 0.7rem;
+  border-bottom: 1px solid rgba(30, 40, 80, 0.8);
+}
+
+.headerTitle {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #00d4ff;
+  text-transform: uppercase;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: #334155;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.closeBtn:hover {
+  color: #94a3b8;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.1rem 0.4rem;
+}
+
+.eventName {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.04em;
+}
+
+.sealedBadge {
+  background: rgba(0, 180, 255, 0.15);
+  border: 1px solid rgba(0, 180, 255, 0.4);
+  color: #00d4ff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 1.1rem 0.65rem;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6rem;
+  color: #475569;
+}
+
+.metaIcon {
+  color: #334155;
+}
+
+.hash {
+  color: #64748b;
+  font-size: 0.6rem;
+}
+
+.copyBtn {
+  background: none;
+  border: none;
+  color: #334155;
+  cursor: pointer;
+  font-size: 0.65rem;
+  padding: 0;
+  margin-left: 0.2rem;
+  transition: color 0.15s;
+}
+
+.copyBtn:hover {
+  color: #00d4ff;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(30, 40, 80, 0.8);
+  padding: 0 1.1rem;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #475569;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  margin-right: 0.5rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover {
+  color: #94a3b8;
+}
+
+.activeTab {
+  color: #00d4ff !important;
+  border-bottom-color: #00d4ff !important;
+}
+
+.code {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.7rem;
+  line-height: 1.65;
+  color: #94a3b8;
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b transparent;
+}
+
+.code::-webkit-scrollbar { width: 4px; }
+.code::-webkit-scrollbar-track { background: transparent; }
+.code::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 2px; }
+
+.viewBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.75rem 1.1rem 1rem;
+  padding: 0.65rem 1rem;
+  background: rgba(0, 180, 255, 0.08);
+  border: 1px solid rgba(0, 180, 255, 0.25);
+  border-radius: 6px;
+  color: #00d4ff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: background 0.15s, border-color 0.15s;
+  pointer-events: all;
+}
+
+.viewBtn:hover {
+  background: rgba(0, 180, 255, 0.16);
+  border-color: rgba(0, 180, 255, 0.5);
+}

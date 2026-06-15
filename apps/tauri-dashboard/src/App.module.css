@@ -1,0 +1,161 @@
+/* ── Root ─────────────────────────────────────────────────────────────────── */
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background: #04040e;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+/* ── Title bar ────────────────────────────────────────────────────────────── */
+.titleBar {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  flex-shrink: 0;
+  background: #050510;
+  border-bottom: 1px solid rgba(30, 40, 80, 0.8);
+  position: relative;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.trafficLights {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  -webkit-app-region: no-drag;
+}
+
+.traffic {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.red    { background: #ff5f57; }
+.yellow { background: #ffbd2e; }
+.green  { background: #28c940; }
+
+.titleBarCenter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #64748b;
+}
+
+.titleBarRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding: 0 0.75rem;
+  -webkit-app-region: no-drag;
+}
+
+.kernelDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.kernelText {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.winControls {
+  display: flex;
+  gap: 2px;
+  margin-left: 0.75rem;
+}
+
+.winBtn {
+  background: rgba(30, 40, 70, 0.5);
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  font-size: 0.6rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.winBtn:hover   { background: rgba(30, 40, 80, 0.9); color: #94a3b8; }
+.winClose:hover { background: rgba(200, 50, 50, 0.7); color: white; }
+
+/* ── Body ─────────────────────────────────────────────────────────────────── */
+.body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Main ─────────────────────────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Overlays ─────────────────────────────────────────────────────────────── */
+.overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* Canvas receives mouse; children opt-in */
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  pointer-events: all;
+}
+
+/* ── Re-open button ───────────────────────────────────────────────────────── */
+.reopenBtn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg) translateX(-50%);
+  transform-origin: right center;
+  background: rgba(7, 7, 22, 0.88);
+  border: 1px solid rgba(0, 180, 255, 0.25);
+  border-radius: 0 0 6px 6px;
+  color: #00d4ff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  padding: 0.35rem 0.9rem;
+  pointer-events: all;
+  transition: background 0.15s;
+}
+
+.reopenBtn:hover {
+  background: rgba(0, 180, 255, 0.12);
+}

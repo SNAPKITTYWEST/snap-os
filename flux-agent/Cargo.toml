@@ -1,0 +1,20 @@
+[package]
+name = "flux-agent"
+version = "0.1.0"
+edition = "2021"
+
+[dev-dependencies]
+tempfile = "3"
+
+[dependencies]
+soul-agent    = { path = "../soul-agent" }
+soul-bus      = { path = "../soul-bus" }
+craft-crypto  = { path = "../craft-crypto" }
+soulvm        = { path = "../soulvm" }
+silverback    = { path = "../silverback" }
+bifrost       = { path = "../bifrost" }
+serde         = { workspace = true }
+serde_json    = { workspace = true }
+thiserror     = { workspace = true }
+sha2          = { workspace = true }
+hex           = { workspace = true }

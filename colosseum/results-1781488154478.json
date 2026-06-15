@@ -1,0 +1,185 @@
+{
+  "rounds": [
+    [
+      {
+        "fighterId": "claude-opus-4",
+        "fighterName": "Claude Opus 4.8",
+        "family": "Claude Family",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "qwen3-coder",
+        "fighterName": "Qwen 3 Coder 32B",
+        "family": "Qwen Family",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "devstral-small",
+        "fighterName": "Devstral Small",
+        "family": "Mistral Family",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "llama-4-maverick",
+        "fighterName": "Llama 4 Maverick",
+        "family": "Meta Llama Family",
+        "total": 0,
+        "verdict": "Groq 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
+      },
+      {
+        "fighterId": "cogito-2-1",
+        "fighterName": "Cogito 2.1",
+        "family": "Free Tier",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "gemini-2-5-pro",
+        "fighterName": "Gemini 2.5 Pro",
+        "family": "Gemini Family",
+        "total": 0,
+        "verdict": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+      },
+      {
+        "fighterId": "sovereign-qwen3-coder",
+        "fighterName": "⚔ Qwen 3 Coder 32B + SnapKitty",
+        "family": "Sovereign (SnapKitty)",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "nova-pro",
+        "fighterName": "Amazon Nova Pro",
+        "family": "Amazon Family",
+        "total": 0,
+        "verdict": "Bedrock 403: {\"message\":\"The security token included in the request is invalid.\"}"
+      }
+    ],
+    [
+      {
+        "fighterId": "claude-opus-4",
+        "fighterName": "Claude Opus 4.8",
+        "family": "Claude Family",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "qwen3-coder",
+        "fighterName": "Qwen 3 Coder 32B",
+        "family": "Qwen Family",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "llama-4-maverick",
+        "fighterName": "Llama 4 Maverick",
+        "family": "Meta Llama Family",
+        "total": 0,
+        "verdict": "Groq 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
+      },
+      {
+        "fighterId": "cogito-2-1",
+        "fighterName": "Cogito 2.1",
+        "family": "Free Tier",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "gemini-2-5-pro",
+        "fighterName": "Gemini 2.5 Pro",
+        "family": "Gemini Family",
+        "total": 0,
+        "verdict": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+      },
+      {
+        "fighterId": "nova-pro",
+        "fighterName": "Amazon Nova Pro",
+        "family": "Amazon Family",
+        "total": 0,
+        "verdict": "Bedrock 403: {\"message\":\"The security token included in the request is invalid.\"}"
+      },
+      {
+        "fighterId": "sovereign-qwen3-coder",
+        "fighterName": "⚔ Qwen 3 Coder 32B + SnapKitty",
+        "family": "Sovereign (SnapKitty)",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      },
+      {
+        "fighterId": "devstral-small",
+        "fighterName": "Devstral Small",
+        "family": "Mistral Family",
+        "total": 0,
+        "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+      }
+    ]
+  ],
+  "familyChampions": [
+    {
+      "fighterId": "claude-opus-4",
+      "fighterName": "Claude Opus 4.8",
+      "family": "Claude Family",
+      "total": 0,
+      "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+    },
+    {
+      "fighterId": "qwen3-coder",
+      "fighterName": "Qwen 3 Coder 32B",
+      "family": "Qwen Family",
+      "total": 0,
+      "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+    },
+    {
+      "fighterId": "devstral-small",
+      "fighterName": "Devstral Small",
+      "family": "Mistral Family",
+      "total": 0,
+      "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+    },
+    {
+      "fighterId": "llama-4-maverick",
+      "fighterName": "Llama 4 Maverick",
+      "family": "Meta Llama Family",
+      "total": 0,
+      "verdict": "Groq 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"
+    },
+    {
+      "fighterId": "cogito-2-1",
+      "fighterName": "Cogito 2.1",
+      "family": "Free Tier",
+      "total": 0,
+      "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+    },
+    {
+      "fighterId": "gemini-2-5-pro",
+      "fighterName": "Gemini 2.5 Pro",
+      "family": "Gemini Family",
+      "total": 0,
+      "verdict": "Gemini 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+    },
+    {
+      "fighterId": "sovereign-qwen3-coder",
+      "fighterName": "⚔ Qwen 3 Coder 32B + SnapKitty",
+      "family": "Sovereign (SnapKitty)",
+      "total": 0,
+      "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+    },
+    {
+      "fighterId": "nova-pro",
+      "fighterName": "Amazon Nova Pro",
+      "family": "Amazon Family",
+      "total": 0,
+      "verdict": "Bedrock 403: {\"message\":\"The security token included in the request is invalid.\"}"
+    }
+  ],
+  "winner": {
+    "fighterId": "claude-opus-4",
+    "fighterName": "Claude Opus 4.8",
+    "family": "Claude Family",
+    "total": 0,
+    "verdict": "OpenRouter 401: {\"error\":{\"message\":\"Missing Authentication header\",\"code\":401}}"
+  }
+}

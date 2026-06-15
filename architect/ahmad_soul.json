@@ -1,0 +1,16 @@
+{
+  "soul_id": "ahmad-ali-parr-001",
+  "name": "Ahmad Ali Parr",
+  "role": "architect",
+  "trust_level": 255,
+  "capabilities": [
+    { "name": "sovereign_root",       "rights": ["read","write","execute","delegate","seal"], "object_id": "snapos:root" },
+    { "name": "bifrost_admin",        "rights": ["read","write","seal","audit"],              "object_id": "bifrost:chain" },
+    { "name": "soulvm_jit",           "rights": ["compile","execute","profile"],              "object_id": "soulvm:jit" },
+    { "name": "council_ide",          "rights": ["read","write","execute"],                   "object_id": "council:ide" },
+    { "name": "ledge_sdk",            "rights": ["read","write","deploy"],                    "object_id": "ledge:sdk" },
+    { "name": "saint_errant_society", "rights": ["read","write","govern"],                    "object_id": "society:saint_errant" }
+  ],
+  "prolog_rules": ["soul/ahmad.pl", "governance/trust.pl", "capabilities/caplogic.pl"],
+  "lean_proofs":  ["proofs/ahmad_sovereign.lean", "proofs/bifrost_worm.lean", "proofs/capability_safety.lean"]
+}

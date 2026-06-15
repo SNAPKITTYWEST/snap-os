@@ -1,0 +1,15 @@
+/target
+**/*.rs.bk
+Cargo.lock
+*.env
+*.env.local
+.env.*
+!.env.example
+*.gguf
+*.bin
+*.safetensors
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+snapkitty

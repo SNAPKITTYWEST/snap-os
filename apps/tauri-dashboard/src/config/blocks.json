@@ -1,0 +1,93 @@
+{
+  "const": {
+    "label": "Push Constant",
+    "color": "#f97316",
+    "emoji": "🔢",
+    "argTypes": ["i64"],
+    "description": "Push a 64-bit integer constant onto the stack."
+  },
+  "add": {
+    "label": "Add",
+    "color": "#f97316",
+    "emoji": "➕",
+    "argTypes": [],
+    "description": "Pop two values, push their sum."
+  },
+  "sub": {
+    "label": "Subtract",
+    "color": "#f97316",
+    "emoji": "➖",
+    "argTypes": [],
+    "description": "Pop two values, push their difference."
+  },
+  "mul": {
+    "label": "Multiply",
+    "color": "#f97316",
+    "emoji": "✖️",
+    "argTypes": [],
+    "description": "Pop two values, push their product."
+  },
+  "div": {
+    "label": "Divide",
+    "color": "#f97316",
+    "emoji": "➗",
+    "argTypes": [],
+    "description": "Pop two values, push their signed quotient."
+  },
+  "cap_check": {
+    "label": "Capability Gate",
+    "color": "#9333ea",
+    "emoji": "🔑",
+    "argTypes": ["u32", "u8"],
+    "description": "Assert the caller holds cap_slot with at least the given rights bits."
+  },
+  "call": {
+    "label": "Call Function",
+    "color": "#22c55e",
+    "emoji": "⚡",
+    "argTypes": ["u32"],
+    "description": "Call a soul function by its index in the function table."
+  },
+  "alloc": {
+    "label": "Allocate",
+    "color": "#3b82f6",
+    "emoji": "🏗️",
+    "argTypes": ["u32", "u32"],
+    "description": "Allocate bytes on the GC heap with a type tag, push a GcPtr."
+  },
+  "load": {
+    "label": "Load",
+    "color": "#3b82f6",
+    "emoji": "📤",
+    "argTypes": ["u32"],
+    "description": "Load an i64 from a GcPtr at the given byte offset."
+  },
+  "store": {
+    "label": "Store",
+    "color": "#3b82f6",
+    "emoji": "📦",
+    "argTypes": ["u32"],
+    "description": "Store an i64 into a GcPtr at the given byte offset."
+  },
+  "return": {
+    "label": "Return",
+    "color": "#ef4444",
+    "emoji": "↩️",
+    "argTypes": [],
+    "description": "Pop the top-of-stack value and return it to the caller."
+  },
+  "jump": {
+    "label": "Jump",
+    "color": "#22c55e",
+    "emoji": "➡️",
+    "argTypes": ["usize"],
+    "description": "Unconditional jump to instruction index."
+  },
+  "jump_if": {
+    "label": "Jump If",
+    "color": "#22c55e",
+    "emoji": "❓",
+    "argTypes": ["usize"],
+    "description": "Pop an i64; jump to target if non-zero."
+  }
+}

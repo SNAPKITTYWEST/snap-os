@@ -1,0 +1,20 @@
+[package]
+name        = "fontan-lisopp"
+version     = "0.1.0"
+edition     = "2021"
+description = "Lisopp S-expression parser/printer for the fontan internal bus (SoulIR wire format)"
+
+[features]
+# Round-trip test: Lisopp ↔ CBOR (requires ciborium — optional dep)
+roundtrip_cbor = ["ciborium"]
+
+[dependencies]
+serde      = { workspace = true }
+thiserror  = { workspace = true }
+hex        = { workspace = true }
+
+# CBOR round-trip (optional; needed for migration from bifrost CBOR bus)
+ciborium = { version = "0.2", optional = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

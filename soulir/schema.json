@@ -1,0 +1,200 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://snapkitty.dev/snap-os/soulir/schema.json",
+  "title": "SoulIR",
+  "description": "Soul Internal Representation — the contract between all snap-os subsystems. All 5 agents read this.",
+  "version": "0.1.0",
+
+  "definitions": {
+
+    "CapabilityType": {
+      "type": "string",
+      "enum": [
+        "Null",
+        "Untyped",
+        "CNode",
+        "Tcb",
+        "Endpoint",
+        "Notification",
+        "Frame",
+        "PageTable",
+        "AsidPool",
+        "IrqControl",
+        "IrqHandler",
+        "SoulCap",
+        "BifrostCap",
+        "DeviceCap"
+      ],
+      "description": "Discriminant for the kernel object a capability refers to"
+    },
+
+    "Rights": {
+      "type": "object",
+      "description": "Rights bitfield — never amplifiable, only restrictable on copy/mint",
+      "properties": {
+        "read":     { "type": "boolean" },
+        "write":    { "type": "boolean" },
+        "invoke":   { "type": "boolean" },
+        "delegate": { "type": "boolean" },
+        "seal":     { "type": "boolean" }
+      },
+      "required": ["read", "write", "invoke", "delegate", "seal"],
+      "additionalProperties": false
+    },
+
+    "Capability": {
+      "type": "object",
+      "description": "A single unforgeable capability token",
+      "properties": {
+        "id":        { "type": "string", "format": "uuid" },
+        "cap_type":  { "$ref": "#/definitions/CapabilityType" },
+        "rights":    { "$ref": "#/definitions/Rights" },
+        "object_id": { "type": "string", "description": "Kernel object identifier this cap refers to" },
+        "badge":     { "type": "integer", "minimum": 0, "description": "Immutable label for endpoint badges" },
+        "sealed":    { "type": "boolean", "default": false, "description": "Once sealed, rights cannot be expanded" }
+      },
+      "required": ["id", "cap_type", "rights", "object_id"],
+      "additionalProperties": false
+    },
+
+    "CNode": {
+      "type": "object",
+      "description": "A fixed-size array of capability slots (the CSpace root is a CNode)",
+      "properties": {
+        "id":        { "type": "string" },
+        "size_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 28,
+          "description": "CNode holds 2^size_bits slots"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/definitions/Capability" },
+              { "type": "null" }
+            ]
+          },
+          "description": "Indexed slot array; null means empty"
+        }
+      },
+      "required": ["id", "size_bits", "slots"],
+      "additionalProperties": false
+    },
+
+    "SoulRole": {
+      "type": "string",
+      "enum": ["silverback", "koko", "bifrost", "council", "user"],
+      "description": "The role determines which kernel capabilities are pre-minted at genesis"
+    },
+
+    "SoulTopology": {
+      "type": "object",
+      "description": "The complete capability namespace for one agent (soul)",
+      "properties": {
+        "soul_id":     { "type": "string", "description": "Unique opaque identifier" },
+        "name":        { "type": "string" },
+        "role":        { "$ref": "#/definitions/SoulRole" },
+        "cspace":      { "$ref": "#/definitions/CNode" },
+        "trust_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "0 = untrusted, 255 = root soul (silverback only)"
+        },
+        "parent_soul": {
+          "type": ["string", "null"],
+          "description": "soul_id of the parent that minted this soul; null for root"
+        },
+        "sealed": {
+          "type": "boolean",
+          "default": false,
+          "description": "Sealed souls cannot receive new capabilities via delegate"
+        }
+      },
+      "required": ["soul_id", "name", "role", "cspace", "trust_level"],
+      "additionalProperties": false
+    },
+
+    "DeviceType": {
+      "type": "string",
+      "enum": ["cpu", "memory", "storage", "network", "gpu", "sensor", "actuator", "timer", "uart"]
+    },
+
+    "DeviceNode": {
+      "type": "object",
+      "description": "A physical or virtual device in the capability-aware device tree",
+      "properties": {
+        "node_id":     { "type": "string" },
+        "device_type": { "$ref": "#/definitions/DeviceType" },
+        "phys_addr":   { "type": "integer", "description": "Physical base address; 0 for virtual devices" },
+        "size_bytes":  { "type": "integer", "minimum": 0 },
+        "cap":         { "$ref": "#/definitions/Capability" },
+        "children":    {
+          "type": "array",
+          "items": { "$ref": "#/definitions/DeviceNode" },
+          "default": []
+        }
+      },
+      "required": ["node_id", "device_type", "cap"],
+      "additionalProperties": false
+    },
+
+    "GenesisRecord": {
+      "type": "object",
+      "description": "WORM-sealed first truth. Everything else is derived from this.",
+      "properties": {
+        "schema_version":      { "type": "string", "description": "semver of the SoulIR schema" },
+        "genesis_hash":        { "type": "string", "description": "SHA-256 hex of canonical JSON of this record minus genesis_hash and signature fields" },
+        "timestamp_unix":      { "type": "integer", "description": "Unix epoch seconds at genesis" },
+        "root_soul":           { "$ref": "#/definitions/SoulTopology" },
+        "initial_device_tree": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/DeviceNode" }
+        },
+        "signature":           { "type": "string", "description": "Ed25519 hex signature of genesis_hash by root soul key" }
+      },
+      "required": ["schema_version", "genesis_hash", "timestamp_unix", "root_soul", "initial_device_tree"],
+      "additionalProperties": false
+    },
+
+    "GeneratedArtifact": {
+      "type": "object",
+      "description": "Metadata for a council-forge output stub",
+      "properties": {
+        "kind":       { "type": "string", "enum": ["rust", "lean4", "prolog", "usd"] },
+        "target":     { "type": "string", "description": "Relative path for the generated file" },
+        "source_cap": { "type": "string", "description": "soul_id or capability.id that triggered generation" }
+      },
+      "required": ["kind", "target"],
+      "additionalProperties": false
+    }
+
+  },
+
+  "type": "object",
+  "description": "A SoulIR document — the live state passed between snap-os subsystems",
+  "properties": {
+    "version":       { "type": "string", "description": "SoulIR schema version this document conforms to" },
+    "souls": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/SoulTopology" },
+      "description": "All live souls in this session"
+    },
+    "device_tree": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/DeviceNode" },
+      "description": "Capability-bound device tree for this machine"
+    },
+    "genesis": { "$ref": "#/definitions/GenesisRecord" },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/GeneratedArtifact" },
+      "default": [],
+      "description": "council-forge generation manifest"
+    }
+  },
+  "required": ["version", "souls", "device_tree", "genesis"],
+  "additionalProperties": false
+}

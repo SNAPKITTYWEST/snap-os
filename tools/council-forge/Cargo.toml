@@ -1,0 +1,13 @@
+[package]
+name    = "council-forge"
+version = "0.1.0"
+edition = "2021"
+description = "snap-os noshow engine: reads soulir/schema.json, emits Rust/Lean/Prolog stubs"
+
+[[bin]]
+name = "council-forge"
+path = "src/main.rs"
+
+[dependencies]
+serde      = { workspace = true }
+serde_json = { workspace = true }

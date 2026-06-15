@@ -1,0 +1,22 @@
+{
+  "name": "snapkitty-colosseum",
+  "version": "1.0.0",
+  "description": "Transformer Wars — SnapKitty Council CLI tournament engine",
+  "type": "module",
+  "main": "colosseum.mjs",
+  "scripts": {
+    "agents": "node colosseum.mjs --agents",
+    "battle": "node colosseum.mjs",
+    "quick": "node colosseum.mjs --quick",
+    "qualifier": "node colosseum.mjs --round 1",
+    "reasoning": "node colosseum.mjs --round 2",
+    "sovereign": "node colosseum.mjs --round 3 --sovereign-only",
+    "final": "node colosseum.mjs --round 4",
+    "claude-vs-gemini": "node colosseum.mjs --families claude,gemini --quick",
+    "qwen-vs-meta": "node colosseum.mjs --families qwen,meta --quick"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1068.0",
+    "dotenv": "^16.0.0"
+  }
+}

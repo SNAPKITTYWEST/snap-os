@@ -1,0 +1,185 @@
+{
+  "rounds": [
+    [
+      {
+        "fighterId": "llama-4-maverick",
+        "fighterName": "Llama 4 Maverick",
+        "family": "Meta Llama Family",
+        "total": 0,
+        "verdict": "Groq 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-maverick-17b-128e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+        "fighterId": "qwen3-coder",
+        "fighterName": "Qwen 3 Coder 32B",
+        "family": "Qwen Family",
+        "total": 0,
+        "verdict": "OpenRouter 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: qwen/qwen3-32b\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "claude-opus-4",
+        "fighterName": "Claude Opus 4.8",
+        "family": "Claude Family",
+        "total": 0,
+        "verdict": "OpenRouter 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\",\"code\":402,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"},{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"},{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"}]}},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "devstral-small",
+        "fighterName": "Devstral Small",
+        "family": "Mistral Family",
+        "total": 0,
+        "verdict": "OpenRouter 404: {\"error\":{\"message\":\"No endpoints found for mistralai/devstral-small:free.\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "cogito-2-1",
+        "fighterName": "Cogito 2.1",
+        "family": "Free Tier",
+        "total": 0,
+        "verdict": "OpenRouter 400: {\"error\":{\"message\":\"cognition/cogito-v1:free is not a valid model ID\",\"code\":400},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "gemini-2-5-pro",
+        "fighterName": "Gemini 2.5 Pro",
+        "family": "Gemini Family",
+        "total": 0,
+        "verdict": "Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+      },
+      {
+        "fighterId": "sovereign-qwen3-coder",
+        "fighterName": "⚔ Qwen 3 Coder 32B + SnapKitty",
+        "family": "Sovereign (SnapKitty)",
+        "total": 0,
+        "verdict": "OpenRouter 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: qwen/qwen3-32b\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "nova-pro",
+        "fighterName": "Amazon Nova Pro",
+        "family": "Amazon Family",
+        "total": 0,
+        "verdict": "Bedrock 403: {\"message\":\"The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.\\n\\nThe Canonical String for this request should have been\\n'POST\\n/model/us.amazon.nova-pro-v1%253A0/invoke\\n\\ncontent-type:application/json\\nhost:bedrock-runtime.us-east-1.amazonaws.com\\nx-amz-content-sha256:6371b9b706444c5f1e7540b425462d9733ecee20c5eaf6ae5f55e13a9f3b8750\\nx-amz-date:20260615T020100Z\\n\\ncontent-type;host;x-amz-content-sha256;x-amz-date\\n6371b9b706444c5f1e7540b425462d9733ecee20c5eaf6ae5f55e13a9f3b8750'\\n\\nThe String-to-Sign should have been\\n'AWS4-HMAC-SHA256\\n20260615T020100Z\\n20260615/us-east-1/bedrock/aws4_request\\nf6d2c1b36668735ab77b992c5ce1141b2829c54ee1de0a06724b79b41f423d49'\\n\"}"
+      }
+    ],
+    [
+      {
+        "fighterId": "qwen3-coder",
+        "fighterName": "Qwen 3 Coder 32B",
+        "family": "Qwen Family",
+        "total": 0,
+        "verdict": "OpenRouter 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: qwen/qwen3-32b\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "llama-4-maverick",
+        "fighterName": "Llama 4 Maverick",
+        "family": "Meta Llama Family",
+        "total": 0,
+        "verdict": "Groq 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-maverick-17b-128e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+      },
+      {
+        "fighterId": "devstral-small",
+        "fighterName": "Devstral Small",
+        "family": "Mistral Family",
+        "total": 0,
+        "verdict": "OpenRouter 404: {\"error\":{\"message\":\"No endpoints found for mistralai/devstral-small:free.\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "cogito-2-1",
+        "fighterName": "Cogito 2.1",
+        "family": "Free Tier",
+        "total": 0,
+        "verdict": "OpenRouter 400: {\"error\":{\"message\":\"cognition/cogito-v1:free is not a valid model ID\",\"code\":400},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "nova-pro",
+        "fighterName": "Amazon Nova Pro",
+        "family": "Amazon Family",
+        "total": 0,
+        "verdict": "Bedrock 403: {\"message\":\"The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.\\n\\nThe Canonical String for this request should have been\\n'POST\\n/model/us.amazon.nova-pro-v1%253A0/invoke\\n\\ncontent-type:application/json\\nhost:bedrock-runtime.us-east-1.amazonaws.com\\nx-amz-content-sha256:5f81e004fd981a92858269ac94e793a8258a0f3613b6f31a1852cd1c2fa24a2a\\nx-amz-date:20260615T020100Z\\n\\ncontent-type;host;x-amz-content-sha256;x-amz-date\\n5f81e004fd981a92858269ac94e793a8258a0f3613b6f31a1852cd1c2fa24a2a'\\n\\nThe String-to-Sign should have been\\n'AWS4-HMAC-SHA256\\n20260615T020100Z\\n20260615/us-east-1/bedrock/aws4_request\\nb648c31d0d997d0597b87922dfc9b737d734ee234fedd63d3e3fb224655ae003'\\n\"}"
+      },
+      {
+        "fighterId": "sovereign-qwen3-coder",
+        "fighterName": "⚔ Qwen 3 Coder 32B + SnapKitty",
+        "family": "Sovereign (SnapKitty)",
+        "total": 0,
+        "verdict": "OpenRouter 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: qwen/qwen3-32b\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      },
+      {
+        "fighterId": "gemini-2-5-pro",
+        "fighterName": "Gemini 2.5 Pro",
+        "family": "Gemini Family",
+        "total": 0,
+        "verdict": "Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+      },
+      {
+        "fighterId": "claude-opus-4",
+        "fighterName": "Claude Opus 4.8",
+        "family": "Claude Family",
+        "total": 0,
+        "verdict": "OpenRouter 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\",\"code\":402,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"},{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"},{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"}]}},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+      }
+    ]
+  ],
+  "familyChampions": [
+    {
+      "fighterId": "llama-4-maverick",
+      "fighterName": "Llama 4 Maverick",
+      "family": "Meta Llama Family",
+      "total": 0,
+      "verdict": "Groq 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-maverick-17b-128e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+    },
+    {
+      "fighterId": "qwen3-coder",
+      "fighterName": "Qwen 3 Coder 32B",
+      "family": "Qwen Family",
+      "total": 0,
+      "verdict": "OpenRouter 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: qwen/qwen3-32b\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+    },
+    {
+      "fighterId": "claude-opus-4",
+      "fighterName": "Claude Opus 4.8",
+      "family": "Claude Family",
+      "total": 0,
+      "verdict": "OpenRouter 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\",\"code\":402,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"},{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"},{\"code\":402,\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 194. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\"}]}},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+    },
+    {
+      "fighterId": "devstral-small",
+      "fighterName": "Devstral Small",
+      "family": "Mistral Family",
+      "total": 0,
+      "verdict": "OpenRouter 404: {\"error\":{\"message\":\"No endpoints found for mistralai/devstral-small:free.\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+    },
+    {
+      "fighterId": "cogito-2-1",
+      "fighterName": "Cogito 2.1",
+      "family": "Free Tier",
+      "total": 0,
+      "verdict": "OpenRouter 400: {\"error\":{\"message\":\"cognition/cogito-v1:free is not a valid model ID\",\"code\":400},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+    },
+    {
+      "fighterId": "gemini-2-5-pro",
+      "fighterName": "Gemini 2.5 Pro",
+      "family": "Gemini Family",
+      "total": 0,
+      "verdict": "Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+    },
+    {
+      "fighterId": "sovereign-qwen3-coder",
+      "fighterName": "⚔ Qwen 3 Coder 32B + SnapKitty",
+      "family": "Sovereign (SnapKitty)",
+      "total": 0,
+      "verdict": "OpenRouter 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: qwen/qwen3-32b\",\"code\":404},\"user_id\":\"user_3CdGbwtmJlAzoPHYbBCfM2mMWIi\"}"
+    },
+    {
+      "fighterId": "nova-pro",
+      "fighterName": "Amazon Nova Pro",
+      "family": "Amazon Family",
+      "total": 0,
+      "verdict": "Bedrock 403: {\"message\":\"The request signature we calculated does not match the signature you provided. Check your AWS Secret Access Key and signing method. Consult the service documentation for details.\\n\\nThe Canonical String for this request should have been\\n'POST\\n/model/us.amazon.nova-pro-v1%253A0/invoke\\n\\ncontent-type:application/json\\nhost:bedrock-runtime.us-east-1.amazonaws.com\\nx-amz-content-sha256:6371b9b706444c5f1e7540b425462d9733ecee20c5eaf6ae5f55e13a9f3b8750\\nx-amz-date:20260615T020100Z\\n\\ncontent-type;host;x-amz-content-sha256;x-amz-date\\n6371b9b706444c5f1e7540b425462d9733ecee20c5eaf6ae5f55e13a9f3b8750'\\n\\nThe String-to-Sign should have been\\n'AWS4-HMAC-SHA256\\n20260615T020100Z\\n20260615/us-east-1/bedrock/aws4_request\\nf6d2c1b36668735ab77b992c5ce1141b2829c54ee1de0a06724b79b41f423d49'\\n\"}"
+    }
+  ],
+  "winner": {
+    "fighterId": "llama-4-maverick",
+    "fighterName": "Llama 4 Maverick",
+    "family": "Meta Llama Family",
+    "total": 0,
+    "verdict": "Groq 404: {\"error\":{\"message\":\"The model `meta-llama/llama-4-maverick-17b-128e-instruct` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n"
+  }
+}
