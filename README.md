@@ -248,3 +248,5 @@ Contact for licensing: ahmedparr93@gmail.com
 
 *SNAP OS · Built on Red Hat · Defended by the SnapKitty Collective · Powered by DevFlow*  
 *"The machine is the extension of the mind. The backend is not hidden — it is the product."*
+
+![](https://sovereign-analytics.snapkittywest.workers.dev/canary/snap-os)
