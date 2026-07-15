@@ -5,6 +5,7 @@ members = [
     "bifrost",
     "bifrost-attest",
     "bifrost-policy",
+    "bifrost-http",
     "fontan-lisopp",
     "craft-crypto",
     "soul-agent",
@@ -29,4 +30,4 @@ inherits     = "release"
 opt-level    = "z"
 lto          = true
 codegen-units = 1
-panic        = "abort"   # no unwinding in the kernel
+panic        = "abort"
