@@ -81,6 +81,14 @@ inductive Event where
   | jitCompile  (souliirCid wasmCid : Cid) (optLevel : OptLevel) (gas : Gas)
   /-- An epoch attestation was sealed (introduced in bifrost-attest). -/
   | attestation (epoch : UInt64) (rootCid : Cid) (sig : Signature)
+  /-- Lossless session handoff from one agent to another.
+      `contextCid` is the WORM-sealed full session state.
+      `summaryCid` is an optional lossy human-readable blob (also WORM-sealed).
+      `schemaVersion` lets receivers reject formats they don't understand.
+      This is the protocol primitive that replaces lossy context summarisation. -/
+  | contextHandoff (fromAgent toAgent : PubKey)
+                   (contextCid : Cid) (epoch : UInt64)
+                   (schemaVersion : UInt32) (summaryCid : Option Cid)
   deriving Repr, Inhabited
 
 end Bifrost

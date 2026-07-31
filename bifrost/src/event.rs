@@ -107,6 +107,8 @@ impl fmt::Debug for PubKey {
 ///
 /// New payload variants MUST be introduced with a schema version bump;
 /// old verifiers will reject unknown variants.
+///
+/// Schema version: 2 — adds `ContextHandoff`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum EventPayload {
@@ -136,6 +138,34 @@ pub enum EventPayload {
         wasm_cid:     Cid,
         opt_level:    u8,
         gas_estimate: u64,
+    },
+
+    /// Context handoff between two agents — the lossless session transfer primitive.
+    ///
+    /// Solves the compression/handoff problem: instead of a lossy summary, the
+    /// full session state is WORM-sealed and passed as a verifiable CID.
+    /// The receiving agent loads `context_cid` from WORM_FS and has the exact
+    /// state the sender had — no data loss, no summarisation artefacts.
+    ///
+    /// # Fields
+    /// - `from_agent`: CID of the sending agent's soul snapshot.
+    /// - `to_agent`:   CID of the receiving agent's soul snapshot.
+    /// - `context_cid`: CID of the WORM-sealed context blob (full session state).
+    ///   MUST be sealed in WORM_FS before this event is accepted.
+    /// - `epoch`: The epoch counter at handoff time — links to the
+    ///   `AttestationEnvelope` produced by `bifrost-attest` for this epoch.
+    /// - `schema_version`: Caller-defined version tag for the context blob format.
+    ///   Receivers MUST reject versions they don't understand.
+    /// - `summary_cid`: Optional CID of a human-readable summary blob in WORM_FS.
+    ///   Separate from the full context — lossy summaries are allowed here,
+    ///   but `context_cid` is always the authoritative lossless record.
+    ContextHandoff {
+        from_agent:     Cid,
+        to_agent:       Cid,
+        context_cid:    Cid,
+        epoch:          u64,
+        schema_version: u32,
+        summary_cid:    Option<Cid>,
     },
 }
 

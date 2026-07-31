@@ -42,9 +42,21 @@ def validAttestation (e : Event) (s : State) : Prop :=
       s.epochRoot epoch = some rootCid
   | _ => False
 
+/-- A `ContextHandoff` event is valid when:
+    1. The full session context (`contextCid`) is sealed in WORM_FS.
+    2. The summary (`summaryCid`), if present, is also sealed in WORM_FS.
+    Receiving agents load `contextCid` from WORM for lossless state recovery. -/
+def validContextHandoff (e : Event) (s : State) : Prop :=
+  match e with
+  | Event.contextHandoff _ _ contextCid _ _ summaryCid =>
+      s.wormSealed contextCid = true ∧
+      (summaryCid.map (fun sc => s.wormSealed sc = true)).getD True
+  | _ => False
+
 /-- An event is valid if it satisfies at least one of the valid-event rules. -/
 def validEvent (e : Event) (s : State) : Prop :=
-  validJitCompile e s ∨ validCapTransfer e s ∨ validAttestation e s
+  validJitCompile e s ∨ validCapTransfer e s ∨ validAttestation e s ∨
+  validContextHandoff e s
 
 -- ── Decidable decision procedure ──────────────────────────────────────────────
 
@@ -60,6 +72,9 @@ def decide (e : Event) (s : State) : Bool :=
       (Cid.isZero capHash   || s.capExists capHash)
   | Event.attestation epoch rootCid _ =>
       (s.epochRoot epoch) == some rootCid
+  | Event.contextHandoff _ _ contextCid _ _ summaryCid =>
+      s.wormSealed contextCid &&
+      summaryCid.map (fun sc => s.wormSealed sc) |>.getD true
 
 -- ── Soundness theorem ────────────────────────────────────────────────────────
 

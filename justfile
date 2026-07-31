@@ -38,8 +38,13 @@ test-policy:
 test-chain-live:
     cargo test -p soulvm
 
+# Prove the pre-QEMU Genesis path:
+# Silverback root cap -> SoulVM genesis execution -> Bifrost verified chain.
+test-genesis:
+    cargo test -p soulvm genesis -- --nocapture
+
 # Run all workspace tests
-test: test-kernel test-soulvm test-bifrost test-attest test-lisopp test-policy test-chain-live
+test: test-kernel test-soulvm test-bifrost test-attest test-lisopp test-policy test-chain-live test-genesis
     @echo "All tests passed."
 
 # Validate soulir/schema.json is well-formed JSON
@@ -85,9 +90,11 @@ build-kernel:
 build:
     cargo build --workspace
 
-# Run under QEMU (placeholder — requires kernel binary + bootloader)
-qemu:
-    @echo "qemu target: not yet wired — build snap-os/silverback/src/main.rs first"
+# Run under QEMU.
+# Today this blocks on the pre-QEMU Genesis gate so the command cannot claim a
+# bootable system unless Silverback + SoulVM + Bifrost already agree.
+qemu: test-genesis
+    @echo "qemu target: pre-QEMU Genesis gate passed; bootloader/kernel image wiring is next"
 
 # Clean all build artifacts
 clean:

@@ -158,6 +158,22 @@ fn check_worm_containment(event: &Event, worm: &WormFs, errors: &mut Vec<String>
                 ));
             }
         }
+        EventPayload::ContextHandoff { context_cid, summary_cid, .. } => {
+            if !worm.is_sealed(context_cid) {
+                errors.push(format!(
+                    "ContextHandoff {}: context_cid {} not in WORM_FS",
+                    event.cid, context_cid
+                ));
+            }
+            if let Some(scid) = summary_cid {
+                if !worm.is_sealed(scid) {
+                    errors.push(format!(
+                        "ContextHandoff {}: summary_cid {} not in WORM_FS",
+                        event.cid, scid
+                    ));
+                }
+            }
+        }
     }
 }
 

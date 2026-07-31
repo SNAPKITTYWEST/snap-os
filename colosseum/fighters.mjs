@@ -2,14 +2,15 @@
 // API routing: openrouter (primary), groq (speed), bedrock (amazon family), gemini direct
 
 export const FAMILIES = {
-  CLAUDE:   'Claude Family',
-  GEMINI:   'Gemini Family',
-  META:     'Meta Llama Family',
-  QWEN:     'Qwen Family',
-  AMAZON:   'Amazon Family',
-  MISTRAL:  'Mistral Family',
-  FREE:     'Free Tier',
-  SOVEREIGN:'Sovereign (SnapKitty)',
+  CLAUDE:    'Claude Family',
+  GEMINI:    'Gemini Family',
+  META:      'Meta Llama Family',
+  QWEN:      'Qwen Family',
+  AMAZON:    'Amazon Family',
+  MISTRAL:   'Mistral Family',
+  MICROSOFT: 'Microsoft Family',
+  FREE:      'Free Tier',
+  SOVEREIGN: 'Sovereign (SnapKitty)',
 }
 
 // provider: 'openrouter' | 'groq' | 'bedrock' | 'gemini' | 'openai'
@@ -162,6 +163,16 @@ export const FIGHTERS = [
     color: '#c678dd',
   },
 
+  // ── Microsoft Family ──────────────────────────────────────────────────────
+  {
+    id: 'phi-4',
+    name: 'Microsoft Phi-4',
+    family: FAMILIES.MICROSOFT,
+    provider: 'openrouter',
+    model: 'microsoft/phi-4',
+    color: '#00bcd4',
+  },
+
   // ── Free Tier (Ahmad's tested cohort) ────────────────────────────────────
   {
     id: 'cogito-2-1',
@@ -186,6 +197,14 @@ export const FIGHTERS = [
     provider: 'openrouter',
     model: 'nvidia/nemotron-super-49b-v1:free',
     color: '#e5c07b',
+  },
+  {
+    id: 'nemotron-ultra',
+    name: 'Nemotron-3-Ultra 550B',
+    family: FAMILIES.FREE,
+    provider: 'openrouter',
+    model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+    color: '#76ff03',
   },
 ]
 

@@ -153,6 +153,44 @@ impl Bifrost {
         self.commit(payload, Some(prev), height)
     }
 
+    /// Seal a `ContextHandoff` event — lossless agent-to-agent session transfer.
+    ///
+    /// # Preconditions
+    /// - `context_cid` MUST be sealed in WORM_FS before calling.  This guarantees
+    ///   the receiving agent can always retrieve the full context by CID — no data loss.
+    /// - `summary_cid`, if provided, MUST also be sealed in WORM_FS.
+    /// - Chain must have a genesis event.
+    ///
+    /// # Why this exists
+    /// Replaces lossy session summarisation.  The sender seals its full state as a
+    /// blob (any format — JSON, CBOR, JSONL), passes the CID here, and the chain
+    /// records the handoff with a priority timestamp.  The receiver loads the blob
+    /// from WORM by CID and has the exact sender state.
+    pub fn seal_context_handoff(
+        &mut self,
+        from_agent:     Cid,
+        to_agent:       Cid,
+        context_cid:    Cid,
+        epoch:          u64,
+        schema_version: u32,
+        summary_cid:    Option<Cid>,
+    ) -> BifrostResult<Cid> {
+        if !self.worm.is_sealed(&context_cid) {
+            return Err(BifrostError::NotFound { cid: context_cid.to_hex() });
+        }
+        if let Some(ref scid) = summary_cid {
+            if !self.worm.is_sealed(scid) {
+                return Err(BifrostError::NotFound { cid: scid.to_hex() });
+            }
+        }
+        let prev   = self.require_head()?;
+        let height = self.dag.height()? + 1;
+        let payload = EventPayload::ContextHandoff {
+            from_agent, to_agent, context_cid, epoch, schema_version, summary_cid,
+        };
+        self.commit(payload, Some(prev), height)
+    }
+
     /// Seal an arbitrary pre-constructed payload (used by the concurrent appender).
     pub fn seal_payload(&mut self, payload: EventPayload) -> BifrostResult<Cid> {
         let prev   = self.dag.head()?;
@@ -327,5 +365,97 @@ mod tests {
         let ev_cid = Cid::of(&ev_bytes);
         // The event JSON blob must be sealed in WORM_FS
         assert!(b.worm.is_sealed(&ev_cid));
+    }
+
+    // ── ContextHandoff tests ───────────────────────────────────────────────────
+
+    #[test]
+    fn context_handoff_requires_context_in_worm() {
+        let (mut b, _dir) = make_bifrost();
+        b.seal_genesis().unwrap();
+
+        let err = b.seal_context_handoff(
+            Cid::of(b"agent_a"), Cid::of(b"agent_b"),
+            Cid::of(b"context_not_in_worm"), 0, 1, None,
+        ).unwrap_err();
+        assert!(matches!(err, BifrostError::NotFound { .. }));
+    }
+
+    #[test]
+    fn context_handoff_requires_summary_in_worm_if_provided() {
+        let (mut b, _dir) = make_bifrost();
+        b.seal_genesis().unwrap();
+
+        let context = b.worm.seal_blob(b"full session state", None).unwrap();
+
+        let err = b.seal_context_handoff(
+            Cid::of(b"agent_a"), Cid::of(b"agent_b"),
+            context, 0, 1, Some(Cid::of(b"summary_not_in_worm")),
+        ).unwrap_err();
+        assert!(matches!(err, BifrostError::NotFound { .. }));
+    }
+
+    #[test]
+    fn context_handoff_succeeds_without_summary() {
+        let (mut b, _dir) = make_bifrost();
+        b.seal_genesis().unwrap();
+
+        let context_bytes = b"{\"messages\":[],\"tools_used\":[\"bash\",\"read\"]}";
+        let context_cid = b.worm.seal_blob(context_bytes, None).unwrap();
+
+        let cid = b.seal_context_handoff(
+            Cid::of(b"claude_a"), Cid::of(b"claude_b"),
+            context_cid, 1, 1, None,
+        ).unwrap();
+
+        assert_eq!(b.dag.height().unwrap(), 1);
+        let ev = b.dag.get(&cid).unwrap().unwrap();
+        if let EventPayload::ContextHandoff { epoch, schema_version, summary_cid, .. } = ev.payload {
+            assert_eq!(epoch, 1);
+            assert_eq!(schema_version, 1);
+            assert!(summary_cid.is_none());
+        } else {
+            panic!("wrong payload type");
+        }
+    }
+
+    #[test]
+    fn context_handoff_succeeds_with_summary() {
+        let (mut b, _dir) = make_bifrost();
+        b.seal_genesis().unwrap();
+
+        let context_cid = b.worm.seal_blob(b"full lossless state", None).unwrap();
+        let summary_cid = b.worm.seal_blob(b"lossy human-readable summary", None).unwrap();
+
+        let cid = b.seal_context_handoff(
+            Cid::of(b"agent_a"), Cid::of(b"agent_b"),
+            context_cid, 2, 1, Some(summary_cid),
+        ).unwrap();
+
+        let ev = b.dag.get(&cid).unwrap().unwrap();
+        if let EventPayload::ContextHandoff { summary_cid: sc, epoch, .. } = ev.payload {
+            assert_eq!(epoch, 2);
+            assert_eq!(sc, Some(summary_cid));
+        } else {
+            panic!("wrong payload type");
+        }
+    }
+
+    #[test]
+    fn context_handoff_chains_after_cap_transfer() {
+        let (mut b, _dir) = make_bifrost();
+        b.seal_genesis().unwrap();
+
+        let policy = b.worm.seal_blob(b"policy", None).unwrap();
+        b.seal_cap_transfer(
+            Cid::of(b"a"), Cid::of(b"b"), Cid::of(b"cap"), policy,
+        ).unwrap();
+        assert_eq!(b.dag.height().unwrap(), 1);
+
+        let ctx = b.worm.seal_blob(b"post-cap-transfer context", None).unwrap();
+        b.seal_context_handoff(
+            Cid::of(b"agent_a"), Cid::of(b"agent_b"), ctx, 1, 1, None,
+        ).unwrap();
+        assert_eq!(b.dag.height().unwrap(), 2);
     }
 }

@@ -56,6 +56,14 @@ pub fn policy_decide(payload: &EventPayload, state: &PolicyState<'_>) -> bool {
         EventPayload::JitCompile { soulir_cid, .. } => {
             state.worm.is_sealed(soulir_cid)
         }
+        // Context must be sealed before the handoff is recorded.
+        // summary_cid is optional but also must be sealed if provided.
+        EventPayload::ContextHandoff { context_cid, summary_cid, .. } => {
+            state.worm.is_sealed(context_cid)
+                && summary_cid
+                    .as_ref()
+                    .map_or(true, |s| state.worm.is_sealed(s))
+        }
     }
 }
 
@@ -163,5 +171,71 @@ mod tests {
             gas_estimate: 100,
         };
         assert!(!policy_decide(&payload, &state));
+    }
+
+    // ── ContextHandoff policy tests ────────────────────────────────────────────
+
+    #[test]
+    fn context_handoff_blocked_when_context_missing() {
+        let (w, _dir) = worm();
+        let state = PolicyState { worm: &w };
+        let payload = EventPayload::ContextHandoff {
+            from_agent:     Cid::of(b"agent_a"),
+            to_agent:       Cid::of(b"agent_b"),
+            context_cid:    Cid::of(b"not_sealed"),
+            epoch:          0,
+            schema_version: 1,
+            summary_cid:    None,
+        };
+        assert!(!policy_decide(&payload, &state));
+    }
+
+    #[test]
+    fn context_handoff_allowed_when_context_sealed_no_summary() {
+        let (mut w, _dir) = worm();
+        let ctx = w.seal_blob(b"session state", None).unwrap();
+        let state = PolicyState { worm: &w };
+        let payload = EventPayload::ContextHandoff {
+            from_agent:     Cid::of(b"agent_a"),
+            to_agent:       Cid::of(b"agent_b"),
+            context_cid:    ctx,
+            epoch:          1,
+            schema_version: 1,
+            summary_cid:    None,
+        };
+        assert!(policy_decide(&payload, &state));
+    }
+
+    #[test]
+    fn context_handoff_blocked_when_summary_missing() {
+        let (mut w, _dir) = worm();
+        let ctx = w.seal_blob(b"session state", None).unwrap();
+        let state = PolicyState { worm: &w };
+        let payload = EventPayload::ContextHandoff {
+            from_agent:     Cid::of(b"agent_a"),
+            to_agent:       Cid::of(b"agent_b"),
+            context_cid:    ctx,
+            epoch:          1,
+            schema_version: 1,
+            summary_cid:    Some(Cid::of(b"summary_not_sealed")),
+        };
+        assert!(!policy_decide(&payload, &state));
+    }
+
+    #[test]
+    fn context_handoff_allowed_when_both_sealed() {
+        let (mut w, _dir) = worm();
+        let ctx = w.seal_blob(b"full lossless state", None).unwrap();
+        let sum = w.seal_blob(b"human-readable summary", None).unwrap();
+        let state = PolicyState { worm: &w };
+        let payload = EventPayload::ContextHandoff {
+            from_agent:     Cid::of(b"agent_a"),
+            to_agent:       Cid::of(b"agent_b"),
+            context_cid:    ctx,
+            epoch:          3,
+            schema_version: 1,
+            summary_cid:    Some(sum),
+        };
+        assert!(policy_decide(&payload, &state));
     }
 }
